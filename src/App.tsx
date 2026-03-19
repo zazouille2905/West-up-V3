@@ -5,7 +5,7 @@
 
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { MOCK_USER, MOCK_TRANSACTIONS, MOCK_CHALLENGES, MOCK_PROJECTS, MOCK_MARKET_ITEMS, MOCK_EVENTS, MOCK_ASSOCIATIONS } from './constants';
+import { MOCK_USER, MOCK_TRANSACTIONS, MOCK_CHALLENGES, MOCK_PROJECTS, MOCK_MARKET_ITEMS, MOCK_EVENTS, MOCK_ASSOCIATIONS, MOCK_INVENTORY, MOCK_FRIENDS, MOCK_LEADERBOARD } from './constants';
 import { User, Transaction, Challenge, Project, MarketItem, Event as WestUpEvent, Association } from './types';
 
 // --- Components ---
@@ -13,10 +13,10 @@ import { User, Transaction, Challenge, Project, MarketItem, Event as WestUpEvent
 const BottomNav = ({ activeTab, setActiveTab }: { activeTab: string, setActiveTab: (tab: string) => void }) => {
   const tabs = [
     { id: 'home', icon: 'home', label: 'Home' },
-    { id: 'invest', icon: 'rocket_launch', label: 'Invest' },
+    { id: 'community', icon: 'group', label: 'Community' },
     { id: 'wallet', icon: 'account_balance_wallet', label: 'Wallet', isBig: true },
     { id: 'events', icon: 'calendar_today', label: 'Events' },
-    { id: 'shop', icon: 'storefront', label: 'Shop' },
+    { id: 'invest', icon: 'rocket_launch', label: 'Invest' },
   ];
 
   return (
@@ -481,9 +481,9 @@ const ContributionScreen = ({ onBack }: { onBack: () => void }) => {
   );
 };
 
-const MarketScreen = () => {
+const MarketContent = () => {
   return (
-    <div className="pt-24 pb-40 px-6 max-w-md mx-auto">
+    <div className="pb-12">
       <div className="flex border-b border-primary/10 mb-6 overflow-x-auto no-scrollbar gap-6">
         {['Tout', 'Chaussures', 'Hoodies', 'Vestes'].map((cat, i) => (
           <button key={cat} className={`pb-3 pt-4 whitespace-nowrap text-sm font-bold tracking-wider uppercase ${i === 0 ? 'border-b-2 border-primary text-primary' : 'text-slate-500'}`}>
@@ -517,6 +517,236 @@ const MarketScreen = () => {
           AJOUTER UN ARTICLE
         </button>
       </div>
+    </div>
+  );
+};
+
+const RankingsContent = ({ onNavigate }: { onNavigate: (screen: string) => void }) => {
+  return (
+    <div className="space-y-8">
+      {/* Search & Filters */}
+      <div className="space-y-4">
+        <button className="w-full bg-primary hover:bg-red-700 text-white font-bold py-4 rounded-lg shadow-lg shadow-primary/20 transition-all active:scale-[0.98] flex items-center justify-center gap-2">
+          <span className="material-symbols-outlined">military_tech</span>
+          DÉCOUVREZ VOTRE RANG
+        </button>
+        <div className="flex gap-2">
+          <button className="flex-1 flex items-center justify-between bg-primary/10 border border-primary/30 rounded-lg px-4 py-2 text-sm font-medium">
+            <span>Rang</span>
+            <span className="material-symbols-outlined text-sm">expand_more</span>
+          </button>
+          <button className="flex-1 flex items-center justify-between bg-primary/10 border border-primary/30 rounded-lg px-4 py-2 text-sm font-medium">
+            <span>Points</span>
+            <span className="material-symbols-outlined text-sm">expand_more</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Season 4 Card */}
+      <div 
+        className="bg-primary/5 border border-primary/20 rounded-xl p-5 space-y-4 relative overflow-hidden cursor-pointer active:scale-[0.98] transition-all"
+        onClick={() => onNavigate('seasonDetail')}
+      >
+        <div className="absolute top-0 right-0 p-2 opacity-10">
+          <span className="material-symbols-outlined text-6xl">workspace_premium</span>
+        </div>
+        <div className="flex justify-between items-end">
+          <div>
+            <h2 className="text-2xl font-black italic tracking-tighter text-slate-100">SAISON 4</h2>
+            <p className="text-xs text-slate-400 uppercase tracking-widest font-semibold">The Great Descent</p>
+          </div>
+          <div className="text-right">
+            <p className="text-[10px] text-primary font-bold uppercase tracking-tighter">Fin de saison dans</p>
+            <p className="text-xl font-mono font-bold text-primary neon-glow">12j 04h 22m</p>
+          </div>
+        </div>
+        <div className="grid grid-cols-2 gap-3 pt-2">
+          <div className="bg-background-dark/60 border border-yellow-500/30 p-3 rounded-lg flex flex-col items-center">
+            <span className="text-[10px] text-slate-400 uppercase font-bold">Grand Prix</span>
+            <span className="text-yellow-500 font-black text-lg">TOP 1: +5,000 W</span>
+          </div>
+          <div className="bg-background-dark/60 border border-slate-700 p-3 rounded-lg flex flex-col items-center">
+            <span className="text-[10px] text-slate-400 uppercase font-bold">Elite Pool</span>
+            <span className="text-slate-100 font-black text-lg">TOP 10: +1,000 W</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Friends Leaderboard */}
+      <div className="space-y-3">
+        <div className="flex justify-between items-center px-1">
+          <h3 className="text-xs font-black tracking-widest text-slate-100 uppercase italic">Classement de mes amis</h3>
+          <div className="flex items-center gap-4">
+            <button className="flex items-center gap-1 px-2 py-1 rounded border border-primary/30 bg-primary/10 text-[10px] font-bold text-primary hover:bg-primary/20 transition-all active:scale-95">
+              <span className="material-symbols-outlined text-xs">person_add</span>
+              AJOUTER DES AMIS
+            </button>
+            <span className="text-[10px] font-bold text-primary cursor-pointer hover:underline">VOIR TOUT</span>
+          </div>
+        </div>
+        <div className="space-y-2">
+          {MOCK_FRIENDS.map((friend) => (
+            <div key={friend.id} className={`p-3 rounded-lg flex items-center gap-3 ${friend.isGold ? 'bg-slate-900/40 border border-slate-800' : 'bg-primary/20 border-l-4 border-primary rounded-r-lg'}`}>
+              <span className={`font-black w-6 italic text-xs ${friend.isGold ? 'text-yellow-500' : 'text-primary'}`}>{friend.rank}</span>
+              <div className={`w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center overflow-hidden border ${friend.isGold ? 'border-yellow-500/50' : 'border-primary/50'}`}>
+                <img src={friend.avatar} alt={friend.name} className="w-full h-full object-cover" />
+              </div>
+              <div className="flex-1">
+                <p className={`font-bold text-sm ${friend.isGold ? 'text-yellow-500' : 'text-white'}`}>{friend.name}</p>
+                <p className={`text-[10px] font-semibold uppercase ${friend.isGold ? 'text-slate-400' : 'text-primary'}`}>{friend.tier}</p>
+              </div>
+              <div className="text-right">
+                <p className={`font-bold ${friend.isGold ? 'text-slate-100' : 'text-primary'}`}>{friend.points.toLocaleString()}</p>
+              </div>
+            </div>
+          ))}
+          {/* User Entry */}
+          <div className="bg-primary/20 border-l-4 border-primary p-3 rounded-r-lg flex items-center gap-3">
+            <span className="text-primary font-bold w-6 text-xs italic">02</span>
+            <div className="w-10 h-10 rounded-full bg-slate-800 border border-primary/50 flex items-center justify-center overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6KtI_ksIYc5Ibw-QE42kEjpOi5ibF6dFSP5YNgo5tFxvg_oLWM2pZ49QW_nnfai1lyEposVKKIy9wGUOphuShoS16p-z9Sph2SE7-brQTzGd8kX3Vw6iKD3SSbyiZUzuPIn-bxiVqxkIDf7u3O2LsT3voZNCQyL6-pb9zYLZK1MRg-7gFBak2Qv5bq9LqmGt29mJbNvmriIJCBeRG-rXjw44tCjSVOezhxElo8GXtDDYzk1mZe7hb-W19KRtgVy9yU_oqL1eFlrw" alt="You" className="w-full h-full object-cover" />
+            </div>
+            <div className="flex-1">
+              <p className="font-bold text-sm">Vous (Alex_W)</p>
+              <p className="text-[10px] text-primary font-semibold uppercase">Gold Rank II</p>
+            </div>
+            <div className="text-right">
+              <p className="font-bold text-primary">12,450</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Global Leaderboard */}
+      <div className="space-y-3">
+        <div className="flex justify-between items-center px-2 py-1 text-[10px] font-bold text-slate-500 uppercase">
+          <span>Compétiteur Global</span>
+          <span>Score</span>
+        </div>
+        <div className="space-y-2">
+          {MOCK_LEADERBOARD.map((item) => (
+            <div key={item.id} className="bg-slate-900/40 border border-slate-800 p-3 rounded-lg flex items-center gap-3">
+              <span className={`font-black w-6 italic text-sm ${item.isGold ? 'text-yellow-500' : 'text-slate-300'}`}>{item.rank}</span>
+              <div className={`w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center overflow-hidden border ${item.isGold ? 'border-yellow-500/50' : 'border-slate-600'}`}>
+                <img src={item.avatar} alt={item.name} className="w-full h-full object-cover" />
+              </div>
+              <div className="flex-1">
+                <p className={`font-bold text-sm ${item.isGold ? 'text-yellow-500' : 'text-white'}`}>{item.name}</p>
+                <p className="text-[10px] text-slate-400 font-semibold uppercase">{item.tier}</p>
+              </div>
+              <div className="text-right">
+                <p className={`font-bold ${item.isGold ? 'text-yellow-500' : 'text-white'}`}>{item.points.toLocaleString()}</p>
+                <p className="text-[10px] text-slate-400">W-Points</p>
+              </div>
+            </div>
+          ))}
+        </div>
+        <button className="w-full py-3 text-sm font-bold text-slate-500 uppercase tracking-widest hover:text-primary transition-colors">
+          Voir le classement complet
+        </button>
+      </div>
+    </div>
+  );
+};
+
+const SearchContent = () => {
+  return (
+    <div className="space-y-10">
+      <div className="space-y-4">
+        <span className="text-[10px] uppercase tracking-[0.3em] text-primary font-bold block">Network Discovery</span>
+        <h2 className="text-4xl font-black tracking-tighter neon-glow leading-none">RECHERCHER DES AMIS</h2>
+        
+        <div className="relative group">
+          <div className="absolute -inset-0.5 bg-gradient-to-r from-primary to-red-900 rounded-lg blur opacity-20 group-focus-within:opacity-40 transition duration-500"></div>
+          <div className="relative flex items-center bg-slate-900 rounded-lg overflow-hidden border border-white/5 focus-within:border-primary/50 transition-all">
+            <div className="pl-4 text-slate-500">
+              <span className="material-symbols-outlined">person_search</span>
+            </div>
+            <input 
+              className="w-full bg-transparent border-none focus:ring-0 py-4 px-4 font-bold text-lg tracking-tight text-white placeholder:text-slate-700 uppercase" 
+              placeholder="ENTREZ UN NOM D'UTILISATEUR..." 
+              type="text"
+            />
+            <button className="mr-2 bg-primary text-white font-bold px-6 py-2 rounded shadow-[0_0_20px_rgba(255,0,0,0.3)] active:scale-95 transition-transform">
+              LANCER
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div className="space-y-4">
+        <div className="flex items-center justify-between border-b border-white/5 pb-2">
+          <h3 className="font-bold text-sm tracking-widest text-slate-500 uppercase">Suggestions de réseau</h3>
+          <span className="text-[10px] text-primary font-bold">14 EN LIGNE</span>
+        </div>
+        <div className="grid grid-cols-1 gap-4">
+          {MOCK_LEADERBOARD.slice(0, 2).map((user) => (
+            <div key={user.id} className="bg-slate-900 border border-white/5 p-4 rounded-xl hover:bg-slate-800 transition-colors group relative overflow-hidden">
+              <div className="flex items-center gap-4">
+                <div className="relative">
+                  <div className="w-14 h-14 rounded-xl overflow-hidden border-2 border-primary/30">
+                    <img src={user.avatar} alt={user.name} className="w-full h-full object-cover" />
+                  </div>
+                  <div className="absolute -bottom-1 -right-1 w-3 h-3 bg-green-500 rounded-full border-2 border-slate-900"></div>
+                </div>
+                <div className="flex-1">
+                  <h4 className="font-bold text-lg tracking-tight">{user.name}</h4>
+                  <div className="flex gap-2 mt-1">
+                    <span className="bg-slate-800 px-2 py-0.5 rounded-full text-[8px] text-slate-400 uppercase">Pro Racer</span>
+                    <span className="bg-primary/10 text-primary px-2 py-0.5 rounded-full text-[8px] font-bold uppercase">Rank #04</span>
+                  </div>
+                </div>
+                <button className="bg-white text-black font-black px-4 py-2 rounded text-xs hover:bg-primary hover:text-white transition-all active:scale-90">
+                  ADD
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="space-y-4">
+        <div className="flex items-center justify-between border-b border-white/5 pb-2">
+          <h3 className="font-bold text-sm tracking-widest text-slate-500 uppercase">Recherches récentes</h3>
+          <button className="text-[10px] text-slate-600 hover:text-primary transition-colors uppercase">Effacer tout</button>
+        </div>
+        <div className="space-y-2">
+          {['Cyber_Pnk_2077', 'Neon_Shadow'].map((name) => (
+            <div key={name} className="flex items-center justify-between p-4 bg-slate-900/50 rounded-lg hover:bg-slate-900 transition-colors group">
+              <div className="flex items-center gap-4">
+                <span className="material-symbols-outlined text-slate-700 group-hover:text-primary">history</span>
+                <span className="font-medium text-slate-300">{name}</span>
+              </div>
+              <span className="material-symbols-outlined text-slate-700 cursor-pointer hover:text-red-500">close</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const CommunityScreen = ({ onNavigate }: { onNavigate: (screen: string) => void }) => {
+  const [subTab, setSubTab] = useState('rankings');
+
+  return (
+    <div className="pt-24 pb-32 px-6 max-w-md mx-auto">
+      <div className="flex gap-8 mb-8 border-b border-white/5">
+        <button 
+          onClick={() => setSubTab('rankings')}
+          className={`pb-4 text-xl font-black uppercase tracking-tighter transition-all ${subTab === 'rankings' ? 'text-primary neon-glow' : 'text-slate-500'}`}
+        >
+          Classements
+        </button>
+        <button 
+          onClick={() => setSubTab('search')}
+          className={`pb-4 text-xl font-black uppercase tracking-tighter transition-all ${subTab === 'search' ? 'text-primary neon-glow' : 'text-slate-500'}`}
+        >
+          Recherche
+        </button>
+      </div>
+
+      {subTab === 'rankings' ? <RankingsContent onNavigate={onNavigate} /> : <SearchContent />}
     </div>
   );
 };
@@ -591,54 +821,73 @@ const WalletScreen = () => {
   );
 };
 
-const EventsScreen = ({ onNavigate }: { onNavigate: (screen: string) => void }) => {
+const EventsScreen = ({ onNavigate, onSelectBrand }: { onNavigate: (screen: string) => void, onSelectBrand: (brand: string) => void }) => {
+  const [subTab, setSubTab] = useState('events');
+
   return (
     <div className="pt-24 pb-32 px-6 max-w-md mx-auto">
-      <div className="flex mb-6 border-b border-primary/20">
-        {['Drops', 'Destockage', 'Live'].map((tab, i) => (
-          <button key={tab} className={`flex-1 py-3 text-sm font-bold border-b-2 transition-all ${i === 1 ? 'border-primary text-primary neon-glow' : 'border-transparent text-slate-400'}`}>
-            {tab}
-          </button>
-        ))}
+      <div className="flex gap-8 mb-8 border-b border-white/5">
+        <button 
+          onClick={() => setSubTab('events')}
+          className={`pb-4 text-xl font-black uppercase tracking-tighter transition-all ${subTab === 'events' ? 'text-primary neon-glow' : 'text-slate-500'}`}
+        >
+          Events
+        </button>
+        <button 
+          onClick={() => setSubTab('shop')}
+          className={`pb-4 text-xl font-black uppercase tracking-tighter transition-all ${subTab === 'shop' ? 'text-primary neon-glow' : 'text-slate-500'}`}
+        >
+          Digital Shop
+        </button>
       </div>
 
-      <div className="space-y-4">
-        {MOCK_EVENTS.map((event) => (
-          <div 
-            key={event.id} 
-            className="rounded-2xl overflow-hidden border border-primary/30 shadow-2xl shadow-primary/10 cursor-pointer"
-            onClick={() => {
-              if (event.id === '1') onNavigate('eventDetail');
-              else if (event.id === '2') onNavigate('destockage');
-            }}
-          >
-            <div className="relative nft-card-gradient aspect-[16/8] flex flex-col justify-end p-5 group transition-transform active:scale-[0.98]">
-              <div className="absolute inset-0 bg-gradient-to-t from-background-dark/80 via-transparent to-transparent z-10"></div>
-              <img src={event.image} alt={event.title} className="absolute inset-0 w-full h-full object-cover z-0 opacity-40 mix-blend-luminosity" />
-              <div className="relative z-20">
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="px-2 py-0.5 rounded-sm bg-primary text-[9px] font-black text-white tracking-widest uppercase neon-border">{event.type}</span>
-                </div>
-                <h2 className="text-2xl font-black text-white italic tracking-tighter uppercase neon-glow leading-tight">{event.title}</h2>
-                <div className="flex items-center gap-2 mt-1">
-                  <span className="material-symbols-outlined text-primary text-xs">calendar_today</span>
-                  <p className="text-xs text-slate-300 font-bold uppercase tracking-wide">{event.date}</p>
-                </div>
-              </div>
-              <div className="absolute top-4 right-4 z-20 opacity-40 group-hover:opacity-100 transition-opacity">
-                <span className="material-symbols-outlined text-primary text-2xl">arrow_forward_ios</span>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
+      {subTab === 'events' ? (
+        <EventsContent onNavigate={onNavigate} />
+      ) : (
+        <MarketContent />
+      )}
     </div>
   );
 };
 
-const DestockageScreen = ({ onNavigate }: { onNavigate: (screen: string) => void }) => {
+const EventsContent = ({ onNavigate }: { onNavigate: (screen: string) => void }) => {
   return (
-    <div className="pt-24 pb-32 px-6 max-w-md mx-auto">
+    <div className="space-y-4">
+      {MOCK_EVENTS.map((event) => (
+        <div 
+          key={event.id} 
+          className="rounded-2xl overflow-hidden border border-primary/30 shadow-2xl shadow-primary/10 cursor-pointer"
+          onClick={() => {
+            if (event.id === '1') onNavigate('eventDetail');
+            else if (event.id === '2') onNavigate('destockage');
+          }}
+        >
+          <div className="relative nft-card-gradient aspect-[16/8] flex flex-col justify-end p-5 group transition-transform active:scale-[0.98]">
+            <div className="absolute inset-0 bg-gradient-to-t from-background-dark/80 via-transparent to-transparent z-10"></div>
+            <img src={event.image} alt={event.title} className="absolute inset-0 w-full h-full object-cover z-0 opacity-40 mix-blend-luminosity" />
+            <div className="relative z-20">
+              <div className="flex items-center gap-2 mb-2">
+                <span className="px-2 py-0.5 rounded-sm bg-primary text-[9px] font-black text-white tracking-widest uppercase neon-border">{event.type}</span>
+              </div>
+              <h2 className="text-2xl font-black text-white italic tracking-tighter uppercase neon-glow leading-tight">{event.title}</h2>
+              <div className="flex items-center gap-2 mt-1">
+                <span className="material-symbols-outlined text-primary text-xs">calendar_today</span>
+                <p className="text-xs text-slate-300 font-bold uppercase tracking-wide">{event.date}</p>
+              </div>
+            </div>
+            <div className="absolute top-4 right-4 z-20 opacity-40 group-hover:opacity-100 transition-opacity">
+              <span className="material-symbols-outlined text-primary text-2xl">arrow_forward_ios</span>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+const DestockageContent = ({ onNavigate, onSelectBrand }: { onNavigate: (screen: string) => void, onSelectBrand: (brand: string) => void }) => {
+  return (
+    <>
       <div className="mb-8">
         <h1 className="text-3xl font-bold tracking-tight">Brand Clearances</h1>
         <p className="text-slate-400 text-sm mt-1">Exclusive access to limited drops and stock liquidation.</p>
@@ -646,7 +895,10 @@ const DestockageScreen = ({ onNavigate }: { onNavigate: (screen: string) => void
 
       <div className="space-y-6">
         {/* Nike Clearance Card */}
-        <div className="glass-card rounded-xl p-5 border border-primary/10 bg-card-dark shadow-2xl">
+        <div 
+          onClick={() => { onSelectBrand('nike'); onNavigate('inventory'); }}
+          className="glass-card rounded-xl p-5 border border-primary/10 bg-card-dark shadow-2xl cursor-pointer active:scale-[0.98] transition-all group"
+        >
           <div className="flex justify-between items-start mb-4">
             <div className="flex-1">
               <div className="space-y-1 mb-3">
@@ -659,7 +911,7 @@ const DestockageScreen = ({ onNavigate }: { onNavigate: (screen: string) => void
                   <p className="text-primary text-[10px] font-bold uppercase tracking-wider">PREMIUM: 10:00 AM</p>
                 </div>
               </div>
-              <h3 className="text-xl font-bold">Nike Clearance</h3>
+              <h3 className="text-xl font-bold group-hover:text-primary transition-colors">Nike Clearance</h3>
               <div className="flex items-center gap-1 text-slate-500 mt-1">
                 <span className="material-symbols-outlined text-sm">location_on</span>
                 <p className="text-xs">La Défense - Paris</p>
@@ -669,13 +921,16 @@ const DestockageScreen = ({ onNavigate }: { onNavigate: (screen: string) => void
               <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnbkLyJ7Ru3CrgKhM7TEjCrG7G1ZXUeLRAnjZfrb3ywAEk5OK1MwF5MuvrOWQANAZEAvc3Y4IOTBfvmEXsKIVWai9TlWAOKbhXI4uk7Ju7KhhV5y6cZB5Y-wAH5byXUgI4CyRYitJYp7jQLgcwqYJzuXIc_RXjpeSPC-Uadp-ZlbS6fZB6NAlnGFlZQhkgxPNqQ22qLTrIussNwCLak2exOj9MIqG1S9oi07K3uovLufON6dxOvyRfhyteqNI9LpEb48FrhlOBAj0" className="w-full h-full object-cover" alt="Map" />
             </div>
           </div>
-          <button className="w-full h-11 bg-primary text-white text-xs font-bold uppercase tracking-widest rounded-lg transition-transform active:scale-95">
+          <button className="w-full h-11 bg-primary text-white text-xs font-bold uppercase tracking-widest rounded-lg pointer-events-none">
             View Inventory
           </button>
         </div>
 
         {/* Zara Clearance Card */}
-        <div className="glass-card rounded-xl p-5 border border-primary/10 bg-card-dark shadow-2xl">
+        <div 
+          onClick={() => { onSelectBrand('zara'); onNavigate('inventory'); }}
+          className="glass-card rounded-xl p-5 border border-primary/10 bg-card-dark shadow-2xl cursor-pointer active:scale-[0.98] transition-all group"
+        >
           <div className="flex justify-between items-start mb-4">
             <div className="flex-1">
               <div className="space-y-1 mb-3">
@@ -688,7 +943,7 @@ const DestockageScreen = ({ onNavigate }: { onNavigate: (screen: string) => void
                   <p className="text-primary text-[10px] font-bold uppercase tracking-wider">PREMIUM: 11:00 AM</p>
                 </div>
               </div>
-              <h3 className="text-xl font-bold">Zara Destockage</h3>
+              <h3 className="text-xl font-bold group-hover:text-primary transition-colors">Zara Destockage</h3>
               <div className="flex items-center gap-1 text-slate-500 mt-1">
                 <span className="material-symbols-outlined text-sm">location_on</span>
                 <p className="text-xs">Le Marais - Paris</p>
@@ -698,7 +953,7 @@ const DestockageScreen = ({ onNavigate }: { onNavigate: (screen: string) => void
               <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnbkLyJ7Ru3CrgKhM7TEjCrG7G1ZXUeLRAnjZfrb3ywAEk5OK1MwF5MuvrOWQANAZEAvc3Y4IOTBfvmEXsKIVWai9TlWAOKbhXI4uk7Ju7KhhV5y6cZB5Y-wAH5byXUgI4CyRYitJYp7jQLgcwqYJzuXIc_RXjpeSPC-Uadp-ZlbS6fZB6NAlnGFlZQhkgxPNqQ22qLTrIussNwCLak2exOj9MIqG1S9oi07K3uovLufON6dxOvyRfhyteqNI9LpEb48FrhlOBAj0" className="w-full h-full object-cover" alt="Map" />
             </div>
           </div>
-          <button className="w-full h-11 bg-primary/20 text-primary border border-primary/30 text-xs font-bold uppercase tracking-widest rounded-lg transition-transform active:scale-95">
+          <button className="w-full h-11 bg-primary/20 text-primary border border-primary/30 text-xs font-bold uppercase tracking-widest rounded-lg pointer-events-none">
             View Inventory
           </button>
         </div>
@@ -727,6 +982,14 @@ const DestockageScreen = ({ onNavigate }: { onNavigate: (screen: string) => void
           </div>
         </div>
       </div>
+    </>
+  );
+};
+
+const DestockageScreen = ({ onNavigate, onSelectBrand }: { onNavigate: (screen: string) => void, onSelectBrand: (brand: string) => void }) => {
+  return (
+    <div className="pt-24 pb-32 px-6 max-w-md mx-auto">
+      <DestockageContent onNavigate={onNavigate} onSelectBrand={onSelectBrand} />
     </div>
   );
 };
@@ -822,6 +1085,43 @@ const EventShopScreen = () => {
   );
 };
 
+const InventoryScreen = ({ brand }: { brand: string }) => {
+  const items = MOCK_INVENTORY[brand] || [];
+  const brandName = brand.charAt(0).toUpperCase() + brand.slice(1);
+
+  return (
+    <div className="pt-24 pb-32 px-6 max-w-md mx-auto">
+      <div className="mb-8">
+        <h1 className="text-3xl font-bold tracking-tight">{brandName} Inventory</h1>
+        <p className="text-slate-400 text-sm mt-1">Preview of items available during the event.</p>
+      </div>
+
+      <div className="grid grid-cols-2 gap-4">
+        {items.map((item) => (
+          <div key={item.id} className="group relative flex flex-col bg-card-dark rounded-xl overflow-hidden border border-white/5 hover:border-primary/50 transition-all">
+            <div className="aspect-square bg-cover bg-center" style={{ backgroundImage: `url(${item.image})` }}></div>
+            <div className="p-3 space-y-2">
+              <div className="flex items-center gap-1.5">
+                {item.verified && (
+                  <>
+                    <span className="material-symbols-outlined text-[14px] text-primary fill-1">verified</span>
+                    <span className="text-[10px] font-bold text-primary tracking-tighter uppercase">Verified</span>
+                  </>
+                )}
+              </div>
+              <p className="text-sm font-bold line-clamp-1">{item.name}</p>
+              <div className="flex justify-between items-center">
+                <p className="text-xs font-medium text-slate-500">{item.size}</p>
+                <p className="text-sm font-bold text-primary">{item.price} €</p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
 const EventDetailScreen = () => {
   return (
     <div className="pt-24 pb-32 px-6 max-w-md mx-auto">
@@ -899,11 +1199,169 @@ const EventDetailScreen = () => {
   );
 };
 
+const SeasonDetailScreen = () => {
+  return (
+    <div className="pt-24 pb-32 px-6 max-w-md mx-auto space-y-10">
+      <section>
+        <span className="text-[10px] tracking-[0.2em] text-slate-500 font-bold uppercase">Archive_S04_Live</span>
+        <h1 className="text-5xl font-black tracking-tighter text-primary neon-glow uppercase leading-none">COMMUNAUTÉ</h1>
+      </section>
+
+      {/* Season 4 Card */}
+      <section className="glass-card border border-white/10 rounded-xl p-6 relative overflow-hidden flex flex-col justify-between min-h-[240px]">
+        <div className="absolute top-4 right-4 opacity-20">
+          <span className="material-symbols-outlined text-primary text-4xl">rocket_launch</span>
+        </div>
+        <div>
+          <h2 className="text-3xl font-black tracking-tight text-white uppercase mb-2 italic">SAISON 4</h2>
+          <div className="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 px-3 py-1 rounded-full">
+            <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+            <span className="text-[10px] font-bold text-primary uppercase tracking-widest">LIVE COUNTDOWN</span>
+          </div>
+        </div>
+        <div className="flex gap-6 items-end mt-8">
+          <div className="flex items-baseline gap-1">
+            <span className="text-5xl font-black text-white">12</span>
+            <span className="text-lg font-light text-slate-400">d</span>
+          </div>
+          <div className="flex items-baseline gap-1">
+            <span className="text-5xl font-black text-white">04</span>
+            <span className="text-lg font-light text-slate-400">h</span>
+          </div>
+          <div className="ml-auto">
+            <button className="bg-primary text-white font-bold px-4 py-3 rounded-lg shadow-[0_0_20px_rgba(255,0,0,0.4)] active:scale-95 transition-transform uppercase text-xs tracking-tighter">
+              DÉCOUVREZ VOTRE RANG
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Prize Pool */}
+      <section className="bg-white/5 border border-white/5 rounded-xl p-6">
+        <span className="text-[10px] text-slate-500 mb-6 tracking-widest uppercase font-bold block">Global Prize Pool</span>
+        <div className="space-y-4">
+          <div className="flex items-center justify-between p-4 bg-primary/5 border border-primary/20 rounded-lg shadow-[0_0_15px_rgba(255,0,0,0.1)]">
+            <div className="flex flex-col">
+              <span className="text-[10px] text-primary font-bold uppercase">LEGENDARY</span>
+              <span className="text-xl font-black text-white uppercase italic">TOP 1</span>
+            </div>
+            <span className="text-3xl font-black text-primary tracking-tighter">+5,000 W</span>
+          </div>
+          <div className="flex items-center justify-between p-4 bg-white/5 border border-white/10 rounded-lg">
+            <div className="flex flex-col">
+              <span className="text-[10px] text-slate-400 font-bold uppercase">ELITE</span>
+              <span className="text-xl font-black text-white uppercase italic">TOP 10</span>
+            </div>
+            <span className="text-2xl font-black text-white/80 tracking-tighter">+1,000 W</span>
+          </div>
+        </div>
+      </section>
+
+      {/* Friends Rankings */}
+      <section className="space-y-6">
+        <div className="flex items-center justify-between border-b border-white/5 pb-4">
+          <h2 className="text-xl font-black tracking-tight text-white uppercase italic">CLASSEMENT DE MES AMIS</h2>
+          <div className="flex items-center gap-2">
+             <button className="flex items-center gap-1 px-2 py-1 rounded-full border border-primary/40 bg-primary/5 text-[8px] font-bold text-primary uppercase">
+                <span className="material-symbols-outlined text-xs">person_add</span>
+                AJOUTER DES AMIS
+             </button>
+             <span className="text-[8px] text-slate-500 uppercase font-bold">Updating live...</span>
+          </div>
+        </div>
+
+        <div className="space-y-3">
+          {/* Rank 1 */}
+          <div className="flex items-center justify-between p-4 rounded-xl bg-white/5 border border-white/5">
+            <div className="flex items-center gap-4">
+              <span className="text-xl font-black text-slate-600 w-6 italic">01</span>
+              <div className="w-12 h-12 rounded-lg overflow-hidden border border-white/10">
+                <img src={MOCK_FRIENDS[0].avatar} className="w-full h-full object-cover" alt="Friend" />
+              </div>
+              <div>
+                <p className="font-bold text-white uppercase tracking-tight">FELIX_VR</p>
+                <p className="text-[10px] text-slate-500 uppercase font-bold">Pro Hunter • Tier 5</p>
+              </div>
+            </div>
+            <div className="text-right">
+              <p className="text-xl font-black text-white">42,900</p>
+              <p className="text-[9px] text-primary font-bold uppercase tracking-widest">+12% WEEK</p>
+            </div>
+          </div>
+
+          {/* Self Rank 2 */}
+          <div className="flex items-center justify-between p-5 rounded-xl bg-primary/10 border-2 border-primary shadow-[0_0_20px_rgba(255,0,0,0.2)] relative overflow-hidden">
+            <div className="absolute -right-4 top-1/2 -translate-y-1/2 rotate-12 opacity-10">
+              <span className="text-7xl font-black text-primary uppercase italic">RARE</span>
+            </div>
+            <div className="flex items-center gap-4 relative z-10">
+              <span className="text-2xl font-black text-primary w-6 italic">02</span>
+              <div className="relative">
+                <div className="w-14 h-14 rounded-lg overflow-hidden border-2 border-primary shadow-[0_0_15px_rgba(255,0,0,0.3)]">
+                  <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6KtI_ksIYc5Ibw-QE42kEjpOi5ibF6dFSP5YNgo5tFxvg_oLWM2pZ49QW_nnfai1lyEposVKKIy9wGUOphuShoS16p-z9Sph2SE7-brQTzGd8kX3Vw6iKD3SSbyiZUzuPIn-bxiVqxkIDf7u3O2LsT3voZNCQyL6-pb9zYLZK1MRg-7gFBak2Qv5bq9LqmGt29mJbNvmriIJCBeRG-rXjw44tCjSVOezhxElo8GXtDDYzk1mZe7hb-W19KRtgVy9yU_oqL1eFlrw" className="w-full h-full object-cover" alt="User" />
+                </div>
+                <span className="absolute -bottom-2 -right-2 bg-primary text-white text-[8px] font-black px-1.5 py-0.5 rounded uppercase">YOU</span>
+              </div>
+              <div>
+                <p className="text-lg font-black text-white uppercase tracking-tight italic">ZAZOUILLE</p>
+                <p className="text-[10px] text-primary font-black uppercase tracking-widest">STATUS: ELITE SCINNER</p>
+              </div>
+            </div>
+            <div className="text-right relative z-10">
+              <p className="text-3xl font-black text-white tracking-tighter">38,150</p>
+              <p className="text-[10px] text-primary font-bold uppercase tracking-widest">RARE GROWTH</p>
+            </div>
+          </div>
+
+          {/* Rank 3 */}
+          <div className="flex items-center justify-between p-4 rounded-xl bg-white/5 border border-white/5">
+            <div className="flex items-center gap-4">
+              <span className="text-xl font-black text-slate-600 w-6 italic">03</span>
+              <div className="w-12 h-12 rounded-lg overflow-hidden border border-white/10">
+                <img src={MOCK_FRIENDS[1].avatar} className="w-full h-full object-cover" alt="Friend" />
+              </div>
+              <div>
+                <p className="font-bold text-white uppercase tracking-tight">LUNA_GRID</p>
+                <p className="text-[10px] text-slate-500 uppercase font-bold">Digital Nomad • Tier 4</p>
+              </div>
+            </div>
+            <div className="text-right">
+              <p className="text-xl font-black text-white">35,400</p>
+              <p className="text-[9px] text-slate-500 uppercase tracking-widest">+4% WEEK</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Stats Grid */}
+      <section className="grid grid-cols-2 gap-4 pt-4">
+        <div className="border-l-2 border-primary pl-4 py-2">
+          <p className="text-[10px] text-slate-500 uppercase font-bold">ACTIVE_NODES</p>
+          <p className="text-xl font-bold text-white">1,248</p>
+        </div>
+        <div className="border-l-2 border-white/10 pl-4 py-2">
+          <p className="text-[10px] text-slate-500 uppercase font-bold">GLOBAL_VOL</p>
+          <p className="text-xl font-bold text-white">842.1M</p>
+        </div>
+        <div className="border-l-2 border-white/10 pl-4 py-2">
+          <p className="text-[10px] text-slate-500 uppercase font-bold">S04_REWARD</p>
+          <p className="text-xl font-bold text-white">450K W</p>
+        </div>
+        <div className="border-l-2 border-white/10 pl-4 py-2">
+          <p className="text-[10px] text-slate-500 uppercase font-bold">NETWORK_LAT</p>
+          <p className="text-xl font-bold text-white">14ms</p>
+        </div>
+      </section>
+    </div>
+  );
+};
+
 // --- Main App ---
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('home');
   const [currentScreen, setCurrentScreen] = useState('home');
+  const [selectedBrand, setSelectedBrand] = useState('nike');
 
   const renderScreen = () => {
     switch (currentScreen) {
@@ -916,16 +1374,22 @@ export default function App() {
       case 'eventDetail':
         return <EventDetailScreen />;
       case 'destockage':
-        return <DestockageScreen onNavigate={setCurrentScreen} />;
+        return <DestockageScreen onNavigate={setCurrentScreen} onSelectBrand={setSelectedBrand} />;
       case 'eventShop':
         return <EventShopScreen />;
+      case 'inventory':
+        return <InventoryScreen brand={selectedBrand} />;
+      case 'community':
+        return <CommunityScreen onNavigate={setCurrentScreen} />;
+      case 'seasonDetail':
+        return <SeasonDetailScreen />;
       default:
         switch (activeTab) {
           case 'home': return <HomeScreen onNavigate={setCurrentScreen} />;
-          case 'shop': return <MarketScreen />;
+          case 'community': return <CommunityScreen onNavigate={setCurrentScreen} />;
           case 'invest': return <InvestScreen onNavigate={setCurrentScreen} />;
           case 'wallet': return <WalletScreen />;
-          case 'events': return <EventsScreen onNavigate={setCurrentScreen} />;
+          case 'events': return <EventsScreen onNavigate={setCurrentScreen} onSelectBrand={setSelectedBrand} />;
           default: return <HomeScreen onNavigate={setCurrentScreen} />;
         }
     }
@@ -938,9 +1402,11 @@ export default function App() {
     if (currentScreen === 'eventDetail') return 'Easter Hunt';
     if (currentScreen === 'destockage') return 'Destockage - La Défense';
     if (currentScreen === 'eventShop') return 'Seconde Main';
+    if (currentScreen === 'inventory') return 'Inventory';
+    if (currentScreen === 'seasonDetail') return 'COMMUNAUTÉ';
     switch (activeTab) {
       case 'home': return 'WEST-UP';
-      case 'shop': return 'Shop';
+      case 'community': return 'COMMUNAUTÉ';
       case 'invest': return 'Réinvestir';
       case 'wallet': return 'WEST-UP Wallet';
       case 'events': return 'Événements';
@@ -955,9 +1421,11 @@ export default function App() {
     else if (currentScreen === 'eventDetail') setCurrentScreen('home');
     else if (currentScreen === 'destockage') setCurrentScreen('home');
     else if (currentScreen === 'eventShop') setCurrentScreen('destockage');
+    else if (currentScreen === 'inventory') setCurrentScreen('destockage');
+    else if (currentScreen === 'seasonDetail') setCurrentScreen('home');
   };
 
-  const isChildScreen = ['levelDetails', 'projectDetail', 'contribution', 'eventDetail', 'destockage', 'eventShop'].includes(currentScreen);
+  const isChildScreen = ['levelDetails', 'projectDetail', 'contribution', 'eventDetail', 'destockage', 'eventShop', 'inventory', 'seasonDetail'].includes(currentScreen);
 
   return (
     <div className="min-h-screen bg-background-dark text-white selection:bg-primary/30">
